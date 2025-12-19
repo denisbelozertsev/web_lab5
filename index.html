@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоВАЗ - Российские автомобили!</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="https://th.bing.com/th/id/R.d27bf2141645bff71a9ea2259a3492c1?rik=rN8marihV1kfFQ&riu=http%3a%2f%2fpngimg.com%2fuploads%2flada%2flada_PNG124.png&ehk=%2fNkzrDlJliib3Pd4Rx9IE%2febeMQHDu6lFPBvUOLrrwQ%3d&risl=&pid=ImgRaw&r=0" alt="АвтоВАЗ" class="logo-img">
+                <div class="logo-text">
+                    <h1>АвтоВАЗ</h1>
+                    <p class="tagline">Легендарные Российские автомобили</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="#models" class="nav-link"><i class="fas fa-car"></i> Модели</a>
+                <a href="#video" class="nav-link"><i class="fas fa-video"></i> Видео</a>
+                <a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> О компании</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Автомобили для России</h2>
+                    <p>Более 50 лет создаем надежные и доступные автомобили для российских дорог</p>
+                    <button id="fetchData" class="btn primary">
+                        <i class="fas fa-download"></i> Загрузить актуальные данные
+                    </button>
+                </div>
+                <div class="hero-image">
+    <img src="https://avatars.mds.yandex.net/get-autoru-vos/2163481/6f97546b42a03357e6e1e4d41c1674a8/1200x900n" 
+         alt="Lada Vesta" 
+         onerror="this.src='https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+</div>
+            </section>
+
+            <section class="controls">
+                <div class="control-group">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Поиск по модели или характеристикам...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">Все категории</option>
+                            <option value="sedan">Седаны</option>
+                            <option value="suv">Внедорожники</option>
+                            <option value="hatchback">Хэтчбеки</option>
+                            <option value="universal">Универсалы</option>
+                        </select>
+                        <select id="priceFilter" class="filter-select">
+                            <option value="">Любая цена</option>
+                            <option value="budget">До 1 млн руб.</option>
+                            <option value="medium">1-2 млн руб.</option>
+                            <option value="premium">Более 2 млн руб.</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Загрузка данных с сайта АвтоВАЗ...</p>
+                </div>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <h3><i class="fas fa-car"></i> Моделей в каталоге</h3>
+                    <p id="modelCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-ruble-sign"></i> Средняя цена</h3>
+                    <p id="avgPrice">0 ₽</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-calendar"></i> Год основания</h3>
+                    <p id="foundationYear">1966</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-star"></i> Избранное</h3>
+                    <p id="favoriteCount">0</p>
+                </div>
+            </section>
+
+            <section id="models" class="models-section">
+                <h2 class="section-title">Модельный ряд АвтоВАЗ</h2>
+                <div class="gallery" id="gallery">
+                    <div class="placeholder" id="placeholder">
+                        <i class="fas fa-car-side"></i>
+                        <h3>Каталог автомобилей</h3>
+                        <p>Нажмите кнопку "Загрузить актуальные данные" чтобы увидеть полный модельный ряд АвтоВАЗ!</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="video" class="video-section">
+    <h2 class="section-title">Видео обзоры</h2>
+    <div class="video-container">
+        <!-- Видео 1: Lada Vesta -->
+        <div class="video-card">
+            <a href="https://vkvideo.ru/video-128012897_456239826" target="_blank" class="video-link">
+                <div class="video-preview" style="background: linear-gradient(135deg, #ff3333, #ff6b6b);">
+                    <div class="video-preview-content">
+                        <i class="fas fa-play-circle"></i>
+                        <h4>LADA VESTA</h4>
+                        <p>Полный обзор и тест-драйв</p>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Lada Vesta - Полный обзор 2023</h3>
+                    <p>Тест-драйв и подробный разбор новой Lada Vesta SW Cross. Все особенности, плюсы и минусы.</p>
+                    <div class="video-meta">
+                        <span class="video-source">
+                            <i class="fab fa-vk"></i> VK Video
+                        </span>
+                        <span class="video-duration">
+                            <i class="far fa-clock"></i> 15 мин
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Видео 2: Lada Niva -->
+        <div class="video-card">
+            <a href="https://vkvideo.ru/video-187749375_456239534" target="_blank" class="video-link">
+                <div class="video-preview" style="background: linear-gradient(135deg, #1a2b3a, #2a3b4a);">
+                    <div class="video-preview-content">
+                        <i class="fas fa-play-circle"></i>
+                        <h4>LADA NIVA TRAVEL</h4>
+                        <p>Внедорожные испытания</p>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Niva Travel - Внедорожные возможности</h3>
+                    <p>Испытания легендарного внедорожника в сложных условиях. Бездорожье, грязь, переправы.</p>
+                    <div class="video-meta">
+                        <span class="video-source">
+                            <i class="fab fa-vk"></i> VK Video
+                        </span>
+                        <span class="video-duration">
+                            <i class="far fa-clock"></i> 12 мин
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Видео 3: Завод АвтоВАЗ -->
+        <div class="video-card">
+            <a href="https://vkvideo.ru/video-39236729_171467120" target="_blank" class="video-link">
+                <div class="video-preview" style="background: linear-gradient(135deg, #6c63ff, #8a84ff);">
+                    <div class="video-preview-content">
+                        <i class="fas fa-play-circle"></i>
+                        <h4>ЗАВОД АВТОВАЗ</h4>
+                        <p>Экскурсия по производству</p>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Экскурсия по заводу АвтоВАЗ</h3>
+                    <p>Как создаются российские автомобили на современном производстве. Полный цикл от металла до готового авто.</p>
+                    <div class="video-meta">
+                        <span class="video-source">
+                            <i class="fab fa-vk"></i> VK Video
+                        </span>
+                        <span class="video-duration">
+                            <i class="far fa-clock"></i> 25 мин
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+            <section id="links" class="links-section">
+                <h2 class="section-title">Полезные ссылки</h2>
+                <div class="links-grid">
+                    <a href="https://www.lada.ru/" class="link-card" target="_blank">
+                        <i class="fas fa-globe"></i>
+                        <h3>Официальный сайт LADA</h3>
+                        <p>Полная информация о моделях, ценах и дилерах</p>
+                    </a>
+                    <a href="https://www.lada.ru/cars/new/configurator.html" class="link-card" target="_blank">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Онлайн-покупатор</h3>
+                        <p>Купите свой автомобиль онлайн</p>
+                    </a>
+                    <a href="https://www.lada.ru/service/" class="link-card" target="_blank">
+                        <i class="fas fa-tools"></i>
+                        <h3>Сервис и обслуживание</h3>
+                        <p>Найти сервисный центр и заказать запчасти</p>
+                    </a>
+                    <a href="https://www.lada.ru/test-drive/" class="link-card" target="_blank">
+                        <i class="fas fa-steering-wheel"></i>
+                        <h3>Запись на тест-драйв</h3>
+                        <p>Попробовать автомобиль в действии</p>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer id="about">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>АвтоВАЗ - ПАО "АвтоВАЗ"</h3>
+                    <p>Крупнейший производитель легковых автомобилей в России и Восточной Европе. Штаб-квартира находится в Тольятти, Самарская область.</p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 445024, Самарская область, г. Тольятти, Южное шоссе, 36</p>
+                        <p><i class="fas fa-phone"></i> 8-800-555-00-99 (бесплатно по России)</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="https://www.lada.ru/" target="_blank"><i class="fas fa-external-link-alt"></i> Официальный сайт</a>
+                    <a href="https://vk.com/lada" target="_blank"><i class="fab fa-vk"></i> ВКонтакте</a>
+                    <a href="https://t.me/lada_rf" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+                    <a href="https://www.youtube.com/user/ladaautoru" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Данные парсятся с официальных источников АвтоВАЗ.</p>
+                <p>© 2023 Денис Белозерцев feat. АвтоВАЗ. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для деталей автомобиля -->
+    <div class="modal" id="carModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                    <div class="price-badge" id="modalPrice"></div>
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDescription"></p>
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <i class="fas fa-cogs"></i>
+                            <div>
+                                <strong>Двигатель</strong>
+                                <span id="modalEngine"></span>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <div>
+                                <strong>Мощность</strong>
+                                <span id="modalPower"></span>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-gas-pump"></i>
+                            <div>
+                                <strong>Расход топлива</strong>
+                                <span id="modalFuel"></span>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-cog"></i>
+                            <div>
+                                <strong>Коробка передач</strong>
+                                <span id="modalTransmission"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="addToFavorites" class="btn favorite-btn">
+                            <i class="far fa-star"></i> Добавить в избранное
+                        </button>
+                        <a href="https://www.lada.ru/cars/new/configurator.html" class="btn primary" target="_blank">
+                            <i class="fas fa-cogs"></i> Купить онлайн
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
